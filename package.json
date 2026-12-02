@@ -26,12 +26,12 @@
 	},
 	"dependencies": {
 		"fontkit": "^3.0.0",
-		"subset-font": "^2.9.0"
+		"subset-font": "^2.10.0"
 	},
 	"devDependencies": {
 		"@types/fontkit": "^2.0.9",
 		"@types/node": "^26.6.11",
-		"@versatiles/release-tool": "^2.23.0",
+		"@versatiles/release-tool": "^2.23.1",
 		"prettier": "^3.10.1",
 		"typescript": "^7.0.2"
 	}
