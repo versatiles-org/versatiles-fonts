@@ -85,4 +85,4 @@ To add your own fonts:
 
 ## Releasing
 
-Run `npm run release` on a clean, pushed `main` whose CI has passed. It runs [`vrt release`](https://github.com/versatiles-org/node-release-tool#release-workflow): it raises the version, updates `CHANGELOG.md`, and pushes the commit and its tag. The tag starts the release workflow, which renders the archives with the latest `versatiles_glyphs` release, attaches them to a draft release, and publishes it. The release notes name the `versatiles_glyphs` version, so the [dependency graph](https://versatiles.org/dependency-graph/) can show when a newer one means the fonts need a new release.
+Run `npm run release` on a clean, pushed `main` whose CI has passed. It runs [`vrt release`](https://github.com/versatiles-org/node-release-tool#release-workflow): it raises the version, updates `CHANGELOG.md`, and pushes the commit and its tag. The tag starts the release workflow, which renders the archives with the latest `versatiles_glyphs` release, attaches them to a draft release, and publishes it. The release notes name the `versatiles_glyphs` version, so it shows when a newer one means the fonts need a new release.
