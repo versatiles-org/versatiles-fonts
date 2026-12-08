@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Download/refresh the fonts in fonts/ as declared in fonts.config.ts,
- * using the latest upstream from github.com/google/fonts.
+ * using the github.com/google/fonts commit pinned in package.json
+ * (`config.googleFonts.commit`; move it with `npm run upgrade:fonts`).
  *
  * fonts.config.ts is the single source of truth for which fonts this repo
  * ships. Each entry names an output folder, the upstream family on
@@ -30,6 +31,7 @@ import { join } from 'node:path';
 import { create as createFont, type Font } from 'fontkit';
 import subsetFont from 'subset-font';
 import { fonts, styleSets, type FontEntry, type StyleSets } from '../fonts.config.ts';
+import { GOOGLE_FONTS_REPO, readConfig, type GoogleFontsPin } from './pins.ts';
 
 // --- style ladder -----------------------------------------------------------
 const WEIGHTS: Record<string, number> = {
@@ -45,7 +47,6 @@ const WEIGHTS: Record<string, number> = {
 };
 
 const LICENSE_DIRS = ['ofl', 'apache', 'ufl'];
-const GOOGLE_FONTS_REPO = 'https://github.com/google/fonts';
 
 // --- helpers ----------------------------------------------------------------
 const slugify = (family: string) => family.toLowerCase().replace(/[\s-]/g, '');
@@ -442,20 +443,32 @@ function git(repo: string, ...args: string[]): void {
 	execFileSync('git', ['-C', repo, ...args], { stdio: 'inherit' });
 }
 
-function ensureCheckout(srcRepo: string): void {
+/** Check out the google/fonts commit pinned in package.json (`npm run upgrade:fonts` moves it). */
+function ensureCheckout(srcRepo: string, commit: string): void {
 	if (!existsSync(join(srcRepo, '.git'))) {
-		console.log('Cloning github.com/google/fonts (sparse, blobless)...');
+		console.log('Cloning github.com/google/fonts (sparse, blobless, shallow)...');
 		mkdirSync(srcRepo, { recursive: true });
 		// --sparse starts the cone with only top-level files; sparseCheckout()
 		// then materializes just the families the config needs.
-		execFileSync('git', ['clone', '--filter=blob:none', '--sparse', GOOGLE_FONTS_REPO, srcRepo], {
-			stdio: 'inherit',
-		});
-	} else {
-		console.log('Updating existing google/fonts checkout...');
-		git(srcRepo, 'fetch', '--quiet', '--depth', '1', 'origin', 'HEAD');
-		git(srcRepo, 'reset', '--quiet', '--hard', 'FETCH_HEAD');
+		execFileSync(
+			'git',
+			[
+				'clone',
+				'--quiet',
+				'--filter=blob:none',
+				'--sparse',
+				'--depth',
+				'1',
+				'--no-checkout',
+				GOOGLE_FONTS_REPO,
+				srcRepo,
+			],
+			{ stdio: 'inherit' },
+		);
 	}
+	console.log(`Checking out google/fonts ${commit} (pinned in package.json)...`);
+	git(srcRepo, 'fetch', '--quiet', '--filter=blob:none', '--depth', '1', 'origin', commit);
+	git(srcRepo, 'reset', '--quiet', '--hard', commit);
 }
 
 function sparseCheckout(srcRepo: string, slugs: Set<string>): void {
@@ -499,8 +512,13 @@ async function main(): Promise<number> {
 		return 0;
 	}
 
+	const commit = readConfig<GoogleFontsPin>('googleFonts')?.commit;
+	if (!commit) {
+		console.error('No google/fonts commit pinned in package.json. Pin one with: npm run upgrade:fonts');
+		return 1;
+	}
 	const srcRepo = join(workDir, 'google-fonts');
-	ensureCheckout(srcRepo);
+	ensureCheckout(srcRepo, commit);
 	sparseCheckout(srcRepo, slugs);
 
 	const sources = new Map<string, Source | null>();

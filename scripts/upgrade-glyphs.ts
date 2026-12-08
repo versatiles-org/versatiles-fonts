@@ -10,12 +10,11 @@
  *   npm run upgrade:glyphs              # pin the latest release
  *   npm run upgrade:glyphs -- 0.10.2    # pin a specific release
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readConfig, writeConfig, type GlyphsPin } from './pins.ts';
 
 const REPO = 'versatiles-org/versatiles-glyphs-rs';
 /** The build that the GitHub runners (ubuntu-latest) use. */
 const TARGET = 'x86_64-unknown-linux-gnu';
-const PACKAGE_JSON = new URL('../package.json', import.meta.url);
 
 interface Release {
 	tag_name: string;
@@ -39,10 +38,10 @@ async function main(): Promise<void> {
 	const sha256 = asset.digest?.match(/^sha256:([0-9a-f]{64})$/)?.[1];
 	if (!sha256) throw new Error(`GitHub reports no SHA-256 for ${asset.name} in ${release.tag_name}`);
 
-	const pkg = JSON.parse(readFileSync(PACKAGE_JSON, 'utf8'));
-	const old = pkg.config?.versatilesGlyphs?.version;
+	const pin = readConfig<GlyphsPin>('versatilesGlyphs');
+	const old = pin?.version;
 	if (old === version) {
-		const recorded = pkg.config.versatilesGlyphs.sha256?.[TARGET];
+		const recorded = pin?.sha256?.[TARGET];
 		if (recorded !== sha256) {
 			// The same release with a different file: never accept that silently.
 			throw new Error(
@@ -53,8 +52,7 @@ async function main(): Promise<void> {
 		console.log(`versatiles_glyphs is already pinned to ${version}.`);
 		return;
 	}
-	pkg.config = { ...pkg.config, versatilesGlyphs: { version, sha256: { [TARGET]: sha256 } } };
-	writeFileSync(PACKAGE_JSON, JSON.stringify(pkg, null, '\t') + '\n');
+	writeConfig('versatilesGlyphs', { version, sha256: { [TARGET]: sha256 } } satisfies GlyphsPin);
 	console.log(`Pinned versatiles_glyphs ${old ?? '(none)'} -> ${version} in package.json.`);
 }
 

@@ -15,6 +15,9 @@
 			"sha256": {
 				"x86_64-unknown-linux-gnu": "5afb02a97c8f089a041a8467ece2fd5a5ceebf6cd738de7583620fdbfc54b003"
 			}
+		},
+		"googleFonts": {
+			"commit": "c08e6032bea328f7eaab2e3f0dcbdb0279a3af00"
 		}
 	},
 	"scripts": {
@@ -28,7 +31,8 @@
 		"update-fonts": "node scripts/update-fonts.ts",
 		"upgrade:npm": "vrt deps-upgrade",
 		"upgrade:glyphs": "node scripts/upgrade-glyphs.ts",
-		"upgrade": "npm run upgrade:npm && npm run upgrade:glyphs",
+		"upgrade:fonts": "node scripts/upgrade-fonts.ts",
+		"upgrade": "npm run upgrade:npm && npm run upgrade:glyphs && npm run upgrade:fonts",
 		"verify-links": "node scripts/verify-links.ts"
 	},
 	"engines": {

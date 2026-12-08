@@ -74,6 +74,12 @@ VersaTiles Fonts includes the following font families:
 - **[Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed)** by Christian Robertson - [OFL](https://en.wikipedia.org/wiki/SIL_Open_Font_License)
 - **[Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3)** by Paul D. Hunt - [OFL](https://en.wikipedia.org/wiki/SIL_Open_Font_License)
 
+## Updating the Fonts
+
+`npm run update-fonts` makes the files in `fonts/` from [google/fonts](https://github.com/google/fonts), as declared in `fonts.config.ts`. It uses the google/fonts commit pinned in `package.json` (`config.googleFonts.commit`), so running it again changes files only when `fonts.config.ts`, the script or its npm dependencies (such as `subset-font`) have changed.
+
+To take newer upstream fonts, run `npm run upgrade:fonts` (or `npm run upgrade:fonts -- <commit>` for a specific commit). It moves the pin and runs `update-fonts`. Review the diff, and commit `package.json` together with `fonts/`, so the pin always names the commit the fonts were made from. `npm run upgrade` does this too, after upgrading the npm dependencies and `versatiles_glyphs`.
+
 ## Adding Custom Fonts
 
 To add your own fonts:
