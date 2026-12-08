@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.0] - 2026-12-08
+
+### Features
+
+- update the fonts to google/fonts 1179807 and subset-font 2.10 ([a792439](https://github.com/versatiles-org/versatiles-fonts/commit/a7924398e2e075eda733ef09ec4d88f4e708f0ca))
+
+### Tests
+
+- check the fonts in the built archives against archives.expected.json ([b935fc3](https://github.com/versatiles-org/versatiles-fonts/commit/b935fc37d96b235871f66800d814b5f274abf3f0))
+
+### Build System
+
+- pin versatiles_glyphs and verify its checksum in CI and releases ([afcaf56](https://github.com/versatiles-org/versatiles-fonts/commit/afcaf56564ce9e1e79f4480d78eef564db2b1ed3))
+- pin the google/fonts commit that fonts/ is made from ([fd8b025](https://github.com/versatiles-org/versatiles-fonts/commit/fd8b0257aa8766b07d3da19abf72058d32cad6fd))
+
+### Chores
+
+- refactor upgrade scripts for better clarity and organization ([5c3e5ad](https://github.com/versatiles-org/versatiles-fonts/commit/5c3e5ad9760524b9e8ec117c8cdea786b6812ff1))
+
 ## [3.1.0] - 2026-12-08
 
 ### Documentation
