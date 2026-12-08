@@ -9,6 +9,14 @@
 		"type": "git",
 		"url": "git+https://github.com/versatiles-org/versatiles-fonts.git"
 	},
+	"config": {
+		"versatilesGlyphs": {
+			"version": "0.11.0",
+			"sha256": {
+				"x86_64-unknown-linux-gnu": "5afb02a97c8f089a041a8467ece2fd5a5ceebf6cd738de7583620fdbfc54b003"
+			}
+		}
+	},
 	"scripts": {
 		"build": "node scripts/build.ts",
 		"check": "npm run typecheck && npm run format:check && npm run build -- --dry-run",
@@ -19,6 +27,7 @@
 		"typecheck": "tsc --noEmit",
 		"update-fonts": "node scripts/update-fonts.ts",
 		"upgrade": "vrt deps-upgrade",
+		"upgrade-glyphs": "node scripts/upgrade-glyphs.ts",
 		"verify-links": "node scripts/verify-links.ts"
 	},
 	"engines": {

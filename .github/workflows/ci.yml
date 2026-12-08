@@ -37,10 +37,7 @@ jobs:
         run: npm run check
 
       - name: Install versatiles_glyphs
-        run: |
-          curl -Ls \
-            "https://github.com/versatiles-org/versatiles-glyphs-rs/raw/refs/heads/main/scripts/install.sh" \
-            | sh
+        uses: ./.github/actions/install-glyphs
 
       # Builds with and without --link-duplicates must extract to identical files (with GNU tar here).
       # A small sample of faces with shared fallback fonts, so this takes seconds.

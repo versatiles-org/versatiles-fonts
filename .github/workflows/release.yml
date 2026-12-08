@@ -28,8 +28,8 @@ jobs:
     permissions:
       contents: read
 
-  # Renders the archives with the latest versatiles_glyphs release and attaches them to a draft
-  # release. A re-run replaces the files of the draft, but never touches a published release.
+  # Renders the archives with the versatiles_glyphs release pinned in package.json and attaches them
+  # to a draft release. A re-run replaces the files of the draft, but never touches a published release.
   archives:
     name: Build archives
     needs: build
@@ -56,11 +56,7 @@ jobs:
 
       - name: Install versatiles_glyphs
         id: glyphs
-        run: |
-          curl -Ls \
-            "https://github.com/versatiles-org/versatiles-glyphs-rs/raw/refs/heads/main/scripts/install.sh" \
-            | sh
-          echo "version=$(versatiles_glyphs --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+        uses: ./.github/actions/install-glyphs
 
       # Builds with and without --link-duplicates must extract to identical files.
       - name: Verify hardlinked archives

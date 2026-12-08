@@ -16,11 +16,13 @@ git clone git@github.com:versatiles-org/versatiles-fonts.git
 cd versatiles-fonts
 ```
 
-Building requires the [`versatiles_glyphs`](https://github.com/versatiles-org/versatiles-glyphs-rs) binary, version 0.10.0 or newer. Install or update it with:
+Building requires the [`versatiles_glyphs`](https://github.com/versatiles-org/versatiles-glyphs-rs) binary, at least the version pinned in `package.json` (`config.versatilesGlyphs.version`). Install or update it with:
 
 ```bash
 curl -Ls "https://github.com/versatiles-org/versatiles-glyphs-rs/raw/refs/heads/main/scripts/install.sh" | sh
 ```
+
+This installs the latest release. If it is newer than the pinned version, the build warns, because releases are built with the pinned one and your archives may differ from them.
 
 ## Building
 
@@ -85,4 +87,8 @@ To add your own fonts:
 
 ## Releasing
 
-Run `npm run release` on a clean, pushed `main` whose CI has passed. It runs [`vrt release`](https://github.com/versatiles-org/node-release-tool#release-workflow): it raises the version, updates `CHANGELOG.md`, and pushes the commit and its tag. The tag starts the release workflow, which renders the archives with the latest `versatiles_glyphs` release, attaches them to a draft release, and publishes it. The release notes name the `versatiles_glyphs` version, so it shows when a newer one means the fonts need a new release.
+Run `npm run release` on a clean, pushed `main` whose CI has passed. It runs [`vrt release`](https://github.com/versatiles-org/node-release-tool#release-workflow): it raises the version, updates `CHANGELOG.md`, and pushes the commit and its tag. The tag starts the release workflow, which renders the archives with the pinned `versatiles_glyphs` release, attaches them to a draft release, and publishes it. The release notes name the `versatiles_glyphs` version, so it shows when a newer one means the fonts need a new release.
+
+### Updating `versatiles_glyphs`
+
+CI and the release workflow install exactly the `versatiles_glyphs` version pinned in `package.json` and check the download against the SHA-256 recorded next to it. To move to a newer release, run `npm run upgrade-glyphs` (or `npm run upgrade-glyphs -- 0.11.0` for a specific one). It takes the version and the checksum from the GitHub API and writes both. Commit the change, let CI verify the hardlinked archives with the new binary, and then release the fonts.

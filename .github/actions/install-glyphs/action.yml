@@ -1,0 +1,28 @@
+name: Install versatiles_glyphs
+description: >-
+  Installs the versatiles_glyphs release pinned in package.json (config.versatilesGlyphs) and checks
+  the download against the SHA-256 recorded there. Update both with `npm run upgrade-glyphs`.
+  Needs the repository checked out, and runs on x86_64 Linux only.
+
+outputs:
+  version:
+    description: The installed version, e.g. 0.11.0
+    value: ${{ steps.install.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      run: |
+        target=x86_64-unknown-linux-gnu
+        version=$(jq -er '.config.versatilesGlyphs.version' package.json)
+        sha256=$(jq -er --arg t "$target" '.config.versatilesGlyphs.sha256[$t]' package.json)
+        file="$RUNNER_TEMP/versatiles_glyphs-$target.tar.gz"
+        curl -fsSL -o "$file" \
+          "https://github.com/versatiles-org/versatiles-glyphs-rs/releases/download/v$version/$target.tar.gz"
+        echo "$sha256  $file" | sha256sum --check
+        tar -xzf "$file" -C /usr/local/bin versatiles_glyphs
+        # On its own line, not piped: a pipe would hide a failing binary.
+        versatiles_glyphs --version
+        echo "version=$version" >> "$GITHUB_OUTPUT"
