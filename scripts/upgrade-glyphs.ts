@@ -7,8 +7,8 @@
  * checksum from the GitHub API, so both always change together.
  *
  * Usage:
- *   npm run upgrade-glyphs              # pin the latest release
- *   npm run upgrade-glyphs -- 0.10.2    # pin a specific release
+ *   npm run upgrade:glyphs              # pin the latest release
+ *   npm run upgrade:glyphs -- 0.10.2    # pin a specific release
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 

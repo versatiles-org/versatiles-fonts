@@ -91,4 +91,4 @@ Run `npm run release` on a clean, pushed `main` whose CI has passed. It runs [`v
 
 ### Updating `versatiles_glyphs`
 
-CI and the release workflow install exactly the `versatiles_glyphs` version pinned in `package.json` and check the download against the SHA-256 recorded next to it. To move to a newer release, run `npm run upgrade-glyphs` (or `npm run upgrade-glyphs -- 0.11.0` for a specific one). It takes the version and the checksum from the GitHub API and writes both. Commit the change, let CI verify the hardlinked archives with the new binary, and then release the fonts.
+CI and the release workflow install exactly the `versatiles_glyphs` version pinned in `package.json` and check the download against the SHA-256 recorded next to it. To move to a newer release, run `npm run upgrade:glyphs` (or `npm run upgrade:glyphs -- 0.11.0` for a specific one). It takes the version and the checksum from the GitHub API and writes both. Commit the change, let CI verify the hardlinked archives with the new binary, and then release the fonts.

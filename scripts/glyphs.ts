@@ -9,7 +9,7 @@ import pkg from '../package.json' with { type: 'json' };
 export const GLYPHS_BIN = 'versatiles_glyphs';
 /**
  * The `versatiles_glyphs` release that CI and the release workflow install, pinned in package.json
- * (`config.versatilesGlyphs`). Update it with `npm run upgrade-glyphs`.
+ * (`config.versatilesGlyphs`). Update it with `npm run upgrade:glyphs`.
  */
 export const GLYPHS_VERSION: string = pkg.config.versatilesGlyphs.version;
 const SDF_STEPS = [1, 2, 4, 8, 16, 32, 64];
@@ -65,7 +65,7 @@ export function requireGlyphsBinary(): void {
 	if (cmp > 0) {
 		console.warn(
 			`warning: found "${output.trim()}", but releases are built with ${GLYPHS_VERSION} (package.json). ` +
-				`The archives may differ from the released ones. To build releases with it, run: npm run upgrade-glyphs`,
+				`The archives may differ from the released ones. To build releases with it, run: npm run upgrade:glyphs`,
 		);
 	}
 }

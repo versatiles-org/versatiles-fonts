@@ -1,7 +1,7 @@
 name: Install versatiles_glyphs
 description: >-
   Installs the versatiles_glyphs release pinned in package.json (config.versatilesGlyphs) and checks
-  the download against the SHA-256 recorded there. Update both with `npm run upgrade-glyphs`.
+  the download against the SHA-256 recorded there. Update both with `npm run upgrade:glyphs`.
   Needs the repository checked out, and runs on x86_64 Linux only.
 
 outputs:

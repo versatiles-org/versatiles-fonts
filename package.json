@@ -26,8 +26,9 @@
 		"release": "vrt release",
 		"typecheck": "tsc --noEmit",
 		"update-fonts": "node scripts/update-fonts.ts",
-		"upgrade": "vrt deps-upgrade",
-		"upgrade-glyphs": "node scripts/upgrade-glyphs.ts",
+		"upgrade:npm": "vrt deps-upgrade",
+		"upgrade:glyphs": "node scripts/upgrade-glyphs.ts",
+		"upgrade": "npm run upgrade:npm && npm run upgrade:glyphs",
 		"verify-links": "node scripts/verify-links.ts"
 	},
 	"engines": {
