@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-08
+
+### Documentation
+
+- remove the link to the dependency graph ([daf8ae1](https://github.com/versatiles-org/versatiles-fonts/commit/daf8ae10cc5807c948a7c61f62526c02d813d8c7))
+
+### Build System
+
+- **deps:** bump versatiles-org/node-release-tool/.github/workflows/release.yml ([49ae273](https://github.com/versatiles-org/versatiles-fonts/commit/49ae273cc3f5fa2cbd90936f732d20dd33c4dbf1))
+
+### Chores
+
+- update subset-font and @versatiles/release-tool dependencies ([576ddf2](https://github.com/versatiles-org/versatiles-fonts/commit/576ddf22b99f6fa6d6f67a37001e955c5630f931))
+- update @versatiles/release-tool and prettier dependencies ([cb9a35a](https://github.com/versatiles-org/versatiles-fonts/commit/cb9a35af76f10b0e830573657313a4c644de5f85))
+
 ## [3.0.1] - 2026-11-27
 
 ### Bug Fixes
