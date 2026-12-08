@@ -31,8 +31,8 @@
 	"devDependencies": {
 		"@types/fontkit": "^2.0.9",
 		"@types/node": "^26.6.11",
-		"@versatiles/release-tool": "^2.23.1",
-		"prettier": "^3.10.1",
+		"@versatiles/release-tool": "^2.24.0",
+		"prettier": "^3.10.2",
 		"typescript": "^7.0.2"
 	}
 }
