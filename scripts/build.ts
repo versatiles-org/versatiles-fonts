@@ -19,7 +19,10 @@
  * archives. Check that linked archives extract to the same files with
  * `npm run verify-links`.
  *
- * Requires the `versatiles_glyphs` binary (>= 0.10.0) on PATH:
+ * Afterwards, it checks which fonts the archives contain against archives.expected.json
+ * (see scripts/check-archives.ts).
+ *
+ * Requires the `versatiles_glyphs` binary, at least the version pinned in package.json, on PATH:
  *   curl -Ls "https://github.com/versatiles-org/versatiles-glyphs-rs/raw/refs/heads/main/scripts/install.sh" | sh
  *
  * Usage:
@@ -34,6 +37,7 @@ import { PassThrough, type Transform } from 'node:stream';
 import { constants as zlib, createGzip, createZstdCompress } from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { build } from '../fonts.config.ts';
+import { checkArchives } from './check-archives.ts';
 import {
 	GLYPHS_BIN,
 	describeOptions,
@@ -165,6 +169,9 @@ async function main(): Promise<void> {
 		}
 	}
 	console.log(`\nBuilt ${jobs.length * formats.length} archives in ${outputDir}/`);
+
+	// The .tar.zst archives hold the same tar stream, so checking the .tar.gz ones covers them.
+	checkArchives(outputDir);
 }
 
 main().catch((err) => {

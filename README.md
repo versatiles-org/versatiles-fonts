@@ -40,6 +40,18 @@ This will create:
 
 Which families are packaged is driven by `fonts.config.ts` (the `build` section), so no font list is hardcoded in the build script.
 
+### Checking the archives
+
+Map styles find fonts by their IDs, e.g. `noto_sans_regular`, so a renamed or lost font face breaks every style that uses it. After building, `npm run build` therefore checks each archive: `index.json`, the font folders and `font_families.json` must list the same fonts, and every font must have all 256 ranges of the Basic Multilingual Plane. It then compares each font's ID, family, style, weight and width with `archives.expected.json`, and fails on any difference. The release workflow runs the same build, so such a change can't be released unnoticed.
+
+If a change is intended, e.g. after adding a font, accept it without building again:
+
+```bash
+npm run check-archives -- --update   # write archives.expected.json from dist/
+```
+
+Review the diff of `archives.expected.json` and commit it. `npm run check-archives` without `--update` checks an existing `dist/`. Glyph coverage is not compared; review it with `npm run glyph-diff`.
+
 ### Glyph precision
 
 The glyphs are signed distance fields (SDF). To keep the archives small, the build rounds the distance values to a precision of 1/8 px (`sdfStep: 4` in `fonts.config.ts`, passed to `versatiles_glyphs --sdf-step`). This makes the archives about 35% smaller, and the difference is not visible in normal map rendering. If you need full precision (1/32 px), set `sdfStep: 1` and rebuild. You can compare the steps on the [SDF step comparison page](https://versatiles.org/versatiles-glyphs-rs/sdf-step.html).
