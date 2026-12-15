@@ -24,7 +24,7 @@ jobs:
   # is on main, and runs `npm run check`. There are no npm packages to pack: the package is private.
   build:
     name: Verify and check
-    uses: versatiles-org/node-release-tool/.github/workflows/release.yml@v2.23.1
+    uses: versatiles-org/node-release-tool/.github/workflows/release.yml@v2.24.0
     permissions:
       contents: read
 
