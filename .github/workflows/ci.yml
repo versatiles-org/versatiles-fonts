@@ -39,6 +39,10 @@ jobs:
       - name: Install versatiles_glyphs
         uses: ./.github/actions/install-glyphs
 
+      # Reads every font and fonts.json without rendering, so a mistake there fails here and not in a release.
+      - name: Check the font grouping
+        run: versatiles_glyphs recurse fonts --dry-run
+
       # Builds with and without --link-duplicates must extract to identical files (with GNU tar here).
       # A small sample of faces with shared fallback fonts, so this takes seconds.
       - name: Verify hardlinked archives

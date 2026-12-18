@@ -11,9 +11,9 @@
 	},
 	"config": {
 		"versatilesGlyphs": {
-			"version": "0.11.0",
+			"version": "0.13.0",
 			"sha256": {
-				"x86_64-unknown-linux-gnu": "5afb02a97c8f089a041a8467ece2fd5a5ceebf6cd738de7583620fdbfc54b003"
+				"x86_64-unknown-linux-gnu": "8ed9456c4a4c6fd321294b5112c1a2434bdea2370f722c03ff4ad802f4af604c"
 			}
 		},
 		"googleFonts": {

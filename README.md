@@ -101,7 +101,13 @@ To add your own fonts:
    - `$family`: The font family name, including any variations (e.g., "Condensed", "Extra Condensed", "Narrow", ...).
    - `$style`: The font style, such as "Thin", "Extra Light", "Light", "Medium", "Regular", "Semi Bold", "Bold", "Extra Bold", or "Black", optionally followed by "Italic".
    - File naming format: `fonts/$family/$family - $style.ttf`.
-3. If you need custom file names or want to merge multiple `*.ttf`/`*.otf` files (e.g., when combining character sets exceeding 64K chars), create a `fonts.json` file. Refer to the `fonts/Noto Sans/` directory for an example configuration.
+3. If you need custom file names or want to merge multiple `*.ttf`/`*.otf` files (e.g., when combining character sets exceeding 64K chars), create a `fonts.json` file in the folder. It is a list with two kinds of entries:
+   - `{ "family": "Noto Sans", "fallbacks": ["Noto Sans Arabic", "Noto Sans JP"] }` makes a font of every face of the family, and fills in missing characters from the closest face of each fallback family. See `fonts/Noto Sans/fonts.json` for an example.
+   - `{ "name": "Fira Sans Regular", "sources": ["Fira Sans - Regular.ttf", "Noto Sans Arabic - Regular.ttf"] }` makes one font of exactly the files listed. Earlier files win.
+
+   Once a folder has a `fonts.json`, only the fonts it declares are rendered. The [`versatiles_glyphs` README](https://github.com/versatiles-org/versatiles-glyphs-rs#subcommand-recurse) describes the format in detail.
+
+4. Check how the files are grouped into fonts, without rendering anything: `versatiles_glyphs recurse fonts --dry-run`.
 
 ## Releasing
 
