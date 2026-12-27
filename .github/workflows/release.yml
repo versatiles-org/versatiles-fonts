@@ -26,6 +26,7 @@ jobs:
     name: Verify and check
     uses: versatiles-org/node-release-tool/.github/workflows/release.yml@v2.24.0
     permissions:
+      actions: read # CI runs of the tagged commit
       contents: read
 
   # Renders the archives with the versatiles_glyphs release pinned in package.json and attaches them
