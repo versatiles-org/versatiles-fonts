@@ -17,7 +17,7 @@
 			}
 		},
 		"googleFonts": {
-			"commit": "1179807583d55291a13604e30b6affd988d08bb4"
+			"commit": "d50d12f162efc7bde4ce60f64b03949c56c9f317"
 		}
 	},
 	"scripts": {
@@ -40,14 +40,14 @@
 		"node": ">=24"
 	},
 	"dependencies": {
-		"fontkit": "^3.0.0",
+		"fontkit": "^3.1.1",
 		"subset-font": "^2.10.0"
 	},
 	"devDependencies": {
 		"@types/fontkit": "^2.0.9",
-		"@types/node": "^26.6.11",
-		"@versatiles/release-tool": "^2.24.0",
-		"prettier": "^3.10.2",
-		"typescript": "^7.0.2"
+		"@types/node": "^26.6.12",
+		"@versatiles/release-tool": "^3.0.1",
+		"prettier": "^3.10.3",
+		"typescript": "^7.1.2"
 	}
 }
